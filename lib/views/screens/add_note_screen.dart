@@ -83,7 +83,9 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: Text('Add Details'),
         centerTitle: true,
         leading: IconButton(
@@ -97,7 +99,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
       child: Form(
         key: _formKey,
         child: Padding(
-          padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+          padding: const EdgeInsets.all(12.0),
           child: Column(
             children: [
               TextFormField(
@@ -107,8 +109,9 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   labelText: 'Title',
                   labelStyle: TextStyle(color: Colors.black),
                   filled: true,
-                  fillColor: Colors.grey[300],
+                  fillColor: Colors.grey[50],
                   border: OutlineInputBorder(
+                    borderSide: BorderSide.none,
                     borderRadius: BorderRadius.all(Radius.circular(15)),
                   ),
                 ),
@@ -119,7 +122,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   return null;
                 },
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
               TextFormField(
                 controller: _descriptionController,
                 decoration: InputDecoration(
@@ -127,8 +130,9 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   labelText: 'Description',
                   labelStyle: TextStyle(color: Colors.black),
                   filled: true,
-                  fillColor: Colors.grey[300],
+                  fillColor: Colors.grey[50],
                   border: OutlineInputBorder(
+                    borderSide: BorderSide.none,
                     borderRadius: BorderRadius.all(Radius.circular(15)),
                   ),
                 ),
@@ -139,7 +143,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   return null;
                 },
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
               TextFormField(
                 controller: _dayController,
                 readOnly: true,
@@ -147,8 +151,10 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   prefixIcon: Icon(Icons.calendar_today),
                   labelText: 'Day',
                   labelStyle: TextStyle(color: Colors.black),
-                  fillColor: Colors.grey[300],
+                  filled: true,
+                  fillColor: Colors.grey[50],
                   border: OutlineInputBorder(
+                    borderSide: BorderSide.none,
                     borderRadius: BorderRadius.all(Radius.circular(15)),
                   ),
                 ),
@@ -167,7 +173,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   }
                 },
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
               TextFormField(
                 controller: _hourController,
                 readOnly: true,
@@ -176,8 +182,9 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   labelText: 'Hour',
                   labelStyle: TextStyle(color: Colors.black),
                   filled: true,
-                  fillColor: Colors.grey[300],
+                  fillColor: Colors.grey[50],
                   border: OutlineInputBorder(
+                    borderSide: BorderSide.none,
                     borderRadius: BorderRadius.all(Radius.circular(15)),
                   ),
                 ),
@@ -202,7 +209,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   }
                 },
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 100),
               SizedBox(
                 width: MediaQuery.of(context).size.width * 0.9,
                 child: ElevatedButton(
@@ -218,7 +225,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
             ],
           ),
         ),

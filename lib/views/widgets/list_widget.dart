@@ -28,70 +28,89 @@ class _ListWidgetState extends State<ListWidget> {
               ),
             );
           },
-          child: Card(
-            margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            elevation: 5,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-            color: Colors.grey[300],
-            child: ListTile(
-              title: Text(widget.note.title),
-              leading: Checkbox(
-                value: widget.note.isCompleted,
-                activeColor: Colors.green,
-                checkColor: Colors.white,
-                onChanged: (value) async {
-                  if (value == null) return;
-
-                  final email = await context.read<NoteCubit>().getSavedEmail();
-                  if (email == null) return;
-
-                  final updatedNote = widget.note.copyWith(isCompleted: value);
-                  context.read<NoteCubit>().updateNote(updatedNote, email);
-                },
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 5.0),
+            child: Card(
+              elevation: 5,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
               ),
-              trailing: IconButton(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: const Text('Delete Note'),
-                        content: const Text(
-                          'Are you sure you want to delete this note?',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: const Text('Cancel'),
+              color: Colors.grey[100],
+              child: ListTile(
+                title: Text(
+                  widget.note.title,
+                  style: TextStyle(
+                    fontSize: !widget.note.isCompleted ? 20 : 18,
+                    decoration: widget.note.isCompleted
+                        ? TextDecoration.lineThrough
+                        : TextDecoration.none,
+                    decorationColor: Colors.red,
+                    decorationThickness: 2.0,
+                    fontWeight: !widget.note.isCompleted
+                        ? FontWeight.bold
+                        : FontWeight.w300,
+                  ),
+                ),
+                leading: Checkbox(
+                  value: widget.note.isCompleted,
+                  activeColor: Colors.green,
+                  checkColor: Colors.white,
+                  onChanged: (value) async {
+                    if (value == null) return;
+
+                    final email = await context
+                        .read<NoteCubit>()
+                        .getSavedEmail();
+                    if (email == null) return;
+
+                    final updatedNote = widget.note.copyWith(
+                      isCompleted: value,
+                    );
+                    context.read<NoteCubit>().updateNote(updatedNote, email);
+                  },
+                ),
+                trailing: IconButton(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          title: const Text('Delete Note'),
+                          content: const Text(
+                            'Are you sure you want to delete this note?',
                           ),
-                          TextButton(
-                            onPressed: () async {
-                              final email = await context
-                                  .read<NoteCubit>()
-                                  .getSavedEmail();
-                              if (email != null) {
-                                context.read<NoteCubit>().deleteNote(
-                                  widget.note.id,
-                                  email,
-                                );
-                              }
-                              Navigator.of(context).pop();
-                            },
-                            child: const Text(
-                              'Delete',
-                              style: TextStyle(color: Colors.red),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text('Cancel'),
                             ),
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                },
-                icon: const Icon(Icons.delete, color: Colors.red),
+                            TextButton(
+                              onPressed: () async {
+                                final email = await context
+                                    .read<NoteCubit>()
+                                    .getSavedEmail();
+                                if (email != null) {
+                                  context.read<NoteCubit>().deleteNote(
+                                    widget.note.id,
+                                    email,
+                                  );
+                                }
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text(
+                                'Delete',
+                                style: TextStyle(color: Colors.red),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  icon: const Icon(Icons.delete_outline, color: Colors.red),
+                ),
               ),
             ),
           ),

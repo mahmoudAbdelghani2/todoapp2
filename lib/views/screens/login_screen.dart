@@ -19,6 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -27,14 +28,14 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Icon(
                 Icons.check_circle_outline_rounded,
-                size: 100,
+                size: 75,
                 color: Colors.blue,
               ),
               SizedBox(height: 20),
               Text(
                 "Welcome Back!",
                 style: TextStyle(
-                  fontSize: 26,
+                  fontSize: 30,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),
@@ -56,9 +57,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   decoration: InputDecoration(
                     hintText: 'Email',
                     filled: true,
-                    fillColor: Colors.grey[200],
+                    fillColor: Colors.grey[100],
                     prefixIcon: Icon(Icons.email),
                     border: OutlineInputBorder(
+                      borderSide: BorderSide.none,
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),

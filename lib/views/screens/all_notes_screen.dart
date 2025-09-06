@@ -41,6 +41,7 @@ class _AllNotsScreenState extends State<AllNotsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.blue,
         onPressed: () {
@@ -51,6 +52,7 @@ class _AllNotsScreenState extends State<AllNotsScreen> {
         child: const Icon(Icons.add, color: Colors.white),
       ),
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: const Text('My ToDos'),
         centerTitle: true,
         actions: [
@@ -160,7 +162,7 @@ class _AllNotsScreenState extends State<AllNotsScreen> {
   Widget _search(TextEditingController searchController) {
     return TextField(
       controller: searchController,
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         prefixIcon: Icon(Icons.search),
         hintText: 'Search...',
         border: OutlineInputBorder(
@@ -173,7 +175,7 @@ class _AllNotsScreenState extends State<AllNotsScreen> {
           borderSide: BorderSide(color: Colors.blue),
         ),
         filled: true,
-        fillColor: Color.fromARGB(255, 137, 137, 137),
+        fillColor: Colors.grey[100],
       ),
     );
   }

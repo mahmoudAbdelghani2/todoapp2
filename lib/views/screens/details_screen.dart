@@ -13,7 +13,9 @@ class _DetailsScreenState extends State<DetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: Text('Note Details'),
         centerTitle: true,
         leading: IconButton(
@@ -43,7 +45,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                     color: Colors.white,
                   ),
                 ),
-                leading: Icon(Icons.note, color: Colors.white, size: 50),
+                leading: Icon(Icons.note, color: Colors.white, size: 30),
               ),
             ),
             SizedBox(height: 20),
@@ -62,7 +64,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                     color: Colors.white,
                   ),
                 ),
-                leading: Icon(Icons.description, color: Colors.white, size: 50),
+                leading: Icon(Icons.description, color: Colors.white, size: 30),
               ),
             ),
             SizedBox(height: 20),
@@ -84,7 +86,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                 leading: Icon(
                   Icons.edit_calendar_outlined,
                   color: Colors.white,
-                  size: 50,
+                  size: 30,
                 ),
               ),
             ),
@@ -107,7 +109,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                 leading: Icon(
                   Icons.calendar_today,
                   color: Colors.white,
-                  size: 50,
+                  size: 30,
                 ),
               ),
             ),
@@ -125,14 +127,14 @@ class _DetailsScreenState extends State<DetailsScreen> {
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: widget.note.isCompleted
-                        ? Colors.white
+                        ? Colors.greenAccent
                         : Colors.redAccent,
                   ),
                 ),
                 leading: Icon(
                   widget.note.isCompleted ? Icons.check_circle : Icons.cancel,
-                  color: widget.note.isCompleted ? Colors.white : Colors.redAccent,
-                  size: 50,
+                  color: widget.note.isCompleted ? Colors.greenAccent : Colors.redAccent,
+                  size: 30,
                 ),
               ),
             ),
